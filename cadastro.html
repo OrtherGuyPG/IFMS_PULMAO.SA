@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulmão S.A | Criar Login</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #081410;
+    background-image: 
+        linear-gradient(180deg, rgba(8, 20, 16, 0.48) 0%, rgba(8, 20, 16, 0.58) 100%),
+        url('BG-PassOFWood.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: white;
+}
+
+.card-cadastro {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(16, 35, 27, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(164, 230, 182, 0.25);
+    border-radius: 24px;
+    padding: 45px 40px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: #a4e6b6;
+    color: #10251a;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #9caf9f;
+    font-size: 14px;
+    margin-bottom: 26px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #dce8df;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group small {
+    display: block;
+    margin-top: 6px;
+    color: #829889;
+    font-size: 11px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #182e23;
+    border: 1px solid #31503d;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #a4e6b6;
+    box-shadow: 0 0 0 3px #a4e6b620;
+}
+
+button.criar {
+    width: 100%;
+    padding: 16px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #a4e6b6;
+    color: #10251a;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button.criar:hover {
+    background: #c0f3cc;
+    transform: translateY(-2px);
+}
+
+.alerta {
+    display: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.alerta.erro {
+    background: rgba(140, 38, 38, 0.35);
+    border: 1px solid rgba(255, 130, 130, 0.45);
+    color: #ffd4d4;
+}
+
+.alerta.sucesso {
+    background: rgba(36, 76, 52, 0.55);
+    border: 1px solid #a4e6b6;
+    color: #c8f7d4;
+}
+
+.voltar {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 13px;
+    color: #9caf9f;
+}
+
+.voltar a {
+    color: #a4e6b6;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.voltar a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-cadastro">
+    <div class="logo">
+        
+        Pulmão S.A
+    </div>
+
+    <h2>Criar Login</h2>
+    <p class="subtitle">
+        Cadastre seu e-mail e senha. Após criar, você voltará para a tela de login.
+    </p>
+
+    <div id="feedback" class="alerta"></div>
+
+    <form id="cadastroForm">
+        <div class="input-group">
+            <label for="email">E-mail (Gmail)</label>
+            <input type="email" id="email" placeholder="seuemail@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+            <label for="senha">Criar senha</label>
+            <input 
+                type="password" 
+                id="senha" 
+                minlength="4"
+                pattern="(?=.*[a-z])(?=.*[A-Z]).{4,}"
+                title="A senha deve ter pelo menos 1 letra maiúscula e 1 letra minúscula."
+                placeholder="Ex: Senha123" 
+                required>
+            <small>Obrigatório conter pelo menos 1 letra maiúscula e 1 letra minúscula.</small>
+        </div>
+
+        <div class="input-group">
+            <label for="confirmarSenha">Confirmar senha</label>
+            <input type="password" id="confirmarSenha" minlength="4" placeholder="Repita sua senha" required>
+        </div>
+
+        <button class="criar" id="btn-criar" type="submit">
+            Cadastrar conta →
+        </button>
+    </form>
+
+    <div class="voltar">
+        Já possui cadastro? <a href="l.html">Voltar para o login</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://kjhqhrnkxcgjnebalykq.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XerA1LkwdFnhdOFV5TB5iw_y8slJZhC";
+const dbCadastro = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById("cadastroForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const senha = document.getElementById("senha").value;
+    const confirmar = document.getElementById("confirmarSenha").value;
+    const feedback = document.getElementById("feedback");
+    const btn = document.getElementById("btn-criar");
+
+    feedback.style.display = "none";
+
+    // Validação obrigatória: 1 letra maiúscula e 1 letra minúscula
+    const temMaiuscula = /[A-Z]/.test(senha);
+    const temMinuscula = /[a-z]/.test(senha);
+
+    if (!temMaiuscula || !temMinuscula) {
+        feedback.className = "alerta erro";
+        feedback.textContent = "A senha precisa ter pelo menos 1 letra maiúscula e 1 letra minúscula.";
+        feedback.style.display = "block";
+        return;
+    }
+
+    if (senha !== confirmar) {
+        feedback.className = "alerta erro";
+        feedback.textContent = "As senhas não coincidem. Digite novamente.";
+        feedback.style.display = "block";
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Verificando e-mail...";
+
+    // 1. Verifica se o e-mail já existe na tabela
+    const { data: existente, error: erroBusca } = await dbCadastro
+        .from("usuarios")
+        .select("id")
+        .eq("email", email)
+        .maybeSingle();
+
+    if (erroBusca) {
+        btn.disabled = false;
+        btn.textContent = "Cadastrar conta →";
+        feedback.className = "alerta erro";
+        feedback.textContent = "Erro ao verificar banco: " + erroBusca.message;
+        feedback.style.display = "block";
+        return;
+    }
+
+    // 2. Cancela a criação se o e-mail já estiver cadastrado
+    if (existente) {
+        btn.disabled = false;
+        btn.textContent = "Cadastrar conta →";
+        feedback.className = "alerta erro";
+        feedback.textContent = "Este e-mail já está cadastrado! Criação cancelada. Volte e faça login.";
+        feedback.style.display = "block";
+        return;
+    }
+
+    // 3. Insere o novo usuário (o Supabase gera o ID automaticamente)
+    const { error: erroInsert } = await dbCadastro
+        .from("usuarios")
+        .insert([{ email: email, senha: senha }]);
+
+    if (erroInsert) {
+        btn.disabled = false;
+        btn.textContent = "Cadastrar conta →";
+        feedback.className = "alerta erro";
+        feedback.textContent = "Não foi possível cadastrar: " + erroInsert.message;
+        feedback.style.display = "block";
+        return;
+    }
+
+    // 4. Sucesso: avisa e redireciona obrigatoriamente de volta para l.html
+    feedback.className = "alerta sucesso";
+    feedback.textContent = "Conta criada com sucesso! Redirecionando para o login...";
+    feedback.style.display = "block";
+
+    setTimeout(() => {
+        window.location.href = "l.html";
+    }, 1400);
+});
+</script>
+
+</body>
+</html>

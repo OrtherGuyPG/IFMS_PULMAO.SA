@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AirSense | Resultado</title>
+    <title>Pulmão S.A </title>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
@@ -84,6 +84,7 @@
             font-size: 10px;
             letter-spacing: 2px;
             font-weight: 700;
+            text-transform: uppercase;
         }
 
         .introducao h1 {
@@ -100,8 +101,6 @@
             color: #9caf9f;
             font-size: 14px;
         }
-
-
 
         .resultado-principal {
             background: rgba(16, 35, 27, 0.78);
@@ -123,7 +122,7 @@
             display: grid;
             place-items: center;
             color: #a4e6b6;
-            font-size: 35px;
+            font-size: 32px;
         }
 
         .resultado-principal h2 {
@@ -138,7 +137,7 @@
         }
 
         .mensagem {
-            max-width: 480px;
+            max-width: 520px;
             margin: 20px auto 0;
             padding: 14px;
             background: rgba(27, 56, 40, 0.85);
@@ -146,9 +145,8 @@
             border-radius: 10px;
             color: #c4d8ca;
             font-size: 13px;
+            line-height: 1.5;
         }
-
-   
 
         .detalhes {
             margin-top: 35px;
@@ -189,6 +187,7 @@
             font-family: 'Outfit', sans-serif;
             font-size: 22px;
             font-weight: 600;
+            text-transform: capitalize;
         }
 
         .status {
@@ -212,8 +211,6 @@
             color: #ffaaaa;
         }
 
-        /* BOTÕES */
-
         .acoes-resultado {
             display: flex;
             gap: 12px;
@@ -223,7 +220,7 @@
         }
 
         button {
-            padding: 16px 30px;
+            padding: 16px 26px;
             border: none;
             border-radius: 10px;
             background: #a4e6b6;
@@ -258,28 +255,12 @@
             letter-spacing: 1px;
         }
 
-     
-
         @media(max-width: 650px) {
-            header {
-                padding: 0 20px;
-            }
-
-            main {
-                padding: 40px 18px;
-            }
-
-            .introducao h1 {
-                font-size: 32px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-            }
-
-            .resultado-principal h2 {
-                font-size: 29px;
-            }
+            header { padding: 0 20px; }
+            main { padding: 40px 18px; }
+            .introducao h1 { font-size: 32px; }
+            .cards { grid-template-columns: 1fr; }
+            .resultado-principal h2 { font-size: 29px; }
         }
     </style>
 </head>
@@ -288,7 +269,7 @@
 
 <header>
     <div class="logo">
-        <span class="icone">✦</span>
+       
         PULMÃO S.A
     </div>
 
@@ -298,18 +279,18 @@
 <main>
 
     <section class="introducao">
-        <span class="tag">RELATÓRIO AMBIENTAL</span>
-        <h1>Resultado da <span>medição.</span></h1>
-        <p>Confira a análise das condições do ambiente.</p>
+        <span class="tag" id="tag-relatorio">RELATÓRIO AMBIENTAL</span>
+        <h1>Resultado da <span>medição</span></h1>
+        <p id="subtitulo-relatorio">Confira a análise das condições do ambiente.</p>
     </section>
 
     <section class="resultado-principal">
 
         <div class="circulo">
-            <span>!</span>
+            <span id="icone-principal"></span>
         </div>
 
-        <p class="tag">QUALIDADE GERAL DO AR</p>
+        <p class="tag" id="tag-qualidade-geral">QUALIDADE GERAL</p>
 
         <h2 id="resultado">Carregando...</h2>
 
@@ -328,24 +309,24 @@
         <div class="cards">
 
             <div class="card">
-                <span class="simbolo"></span>
-                <h3>Temperatura</h3>
-                <p id="tempValor">-- °C</p>
-                <span id="tempStatus" class="status">--</span>
+                <span class="simbolo" id="card1Icone"></span>
+                <h3 id="card1Titulo">Indicador 1</h3>
+                <p id="card1Valor">--</p>
+                <span id="card1Status" class="status">--</span>
             </div>
 
             <div class="card">
-                <span class="simbolo"></span>
-                <h3>Umidade</h3>
-                <p id="umiValor">-- %</p>
-                <span id="umiStatus" class="status">--</span>
+                <span class="simbolo" id="card2Icone"></span>
+                <h3 id="card2Titulo">Indicador 2</h3>
+                <p id="card2Valor">--</p>
+                <span id="card2Status" class="status">--</span>
             </div>
 
             <div class="card">
-                <span class="simbolo"></span>
-                <h3>Partículas PM2.5</h3>
-                <p id="partValor">-- µg/m³</p>
-                <span id="partStatus" class="status">--</span>
+                <span class="simbolo" id="card3Icone"></span>
+                <h3 id="card3Titulo">Indicador 3</h3>
+                <p id="card3Valor">--</p>
+                <span id="card3Status" class="status">--</span>
             </div>
 
         </div>
@@ -353,8 +334,12 @@
     </section>
 
     <div class="acoes-resultado">
-        <button onclick="window.location.href='pagina_medidor.html'">
+        <button id="btn-nova-medicao" onclick="window.location.href='landing.html'">
             Fazer nova medição →
+        </button>
+
+        <button class="btn-secundario" onclick="window.location.href='landing.html'">
+            Página de início
         </button>
 
         <button class="btn-secundario" onclick="window.location.href='historico.html'">

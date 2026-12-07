@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulmão S.A | Medidor de Solo</title>
+    <link rel="stylesheet" href="medidor.css">
+</head>
+
+<body class="pagina-ar">
+
+<header>
+    <div class="logo">
+       
+        PULMÃO S.A
+    </div>
+
+    <span class="online" id="usuario-ativo">● Análise de Solo</span>
+</header>
+
+<main>
+
+    <section class="introducao">
+        <span class="tag">DIAGNÓSTICO DE SOLO</span>
+        <h1>Avalie a qualidade do <span>solo agora.</span></h1>
+        <p>Informe o pH, a infiltração e a densidade do terreno para verificar a segurança ambiental e de plantio.</p>
+    </section>
+
+    <div class="conteiner">
+
+        <div class="form-topo">
+            <span class="tag">PARÂMETROS DO TERRENO</span>
+            <h2>Dados do Solo</h2>
+            <p>Preencha os três indicadores abaixo.</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); medicaoSolo();">
+
+            <div class="campo">
+                <label for="phSolo">Nível de pH</label>
+                <div class="input-box">
+                    <input type="number" id="phSolo" step="0.1" min="0" max="15" oninput="if(this.value > 15) this.value = 15; if(this.value < 0) this.value = 0;" placeholder="Ex: 6.2" required>
+                    <span>pH</span>
+                </div>
+                <small>Faixa ideal recomendada: entre 5.5 e 6.8.</small>
+            </div>
+
+            <div class="campo">
+                <label for="infiltracaoSolo">Infiltração de Água</label>
+                <div class="input-box">
+                    <select id="infiltracaoSolo" required>
+                        <option value="" disabled selected>Selecione o nível de infiltração...</option>
+                        <option value="baixo">Baixo (drenagem lenta)</option>
+                        <option value="medio">Médio (drenagem equilibrada — ideal)</option>
+                        <option value="alto">Alto (escoamento excessivo / arenoso)</option>
+                    </select>
+                </div>
+                <small>Capacidade de absorção e retenção de água no solo.</small>
+            </div>
+
+            <div class="campo">
+                <label for="densidadeSolo">Densidade / Compactação</label>
+                <div class="input-box">
+                    <select id="densidadeSolo" required>
+                        <option value="" disabled selected>Selecione o nível de densidade...</option>
+                        <option value="baixo">Baixo (solo aerado — ideal para raízes)</option>
+                        <option value="medio">Médio (compactação moderada)</option>
+                        <option value="alto">Alto (solo muito compactado)</option>
+                    </select>
+                </div>
+                <small>Grau de compactação física das partículas do solo.</small>
+            </div>
+
+            <button type="submit" class="btn-principal">
+                Medir qualidade do solo →
+            </button>
+
+            <button type="button" class="btn-secundario" onclick="window.location.href='landing.html'">
+                ← Voltar para a página de início
+            </button>
+
+            <p class="aviso-banco">
+                Os dados são vinculados automaticamente ao seu ID de usuário no banco de dados.
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+<footer>
+    PULMÃO S.A © 2026 · TECNOLOGIA E CONSCIÊNCIA AMBIENTAL
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="projeto2.js"></script>
+
+</body>
+</html>

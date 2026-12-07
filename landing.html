@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulmão S.A | Central Ambiental</title>
+    <link rel="stylesheet" href="medidor.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        PULMÃO S.A
+    </div>
+
+    <span class="online" id="usuario-ativo">● Conectado</span>
+</header>
+
+<main>
+
+    <section class="introducao">
+        <span class="tag">CENTRAL DE MONITORAMENTO</span>
+        <h1>Escolha o módulo de <span>análise</span></h1>
+        <p id="boas-vindas-id">Selecione abaixo se deseja avaliar a qualidade do solo, do ar ou consultar seu histórico.</p>
+    </section>
+
+    <div class="landing-grid">
+
+        <!-- OPÇÃO 1: MEDIDOR DE SOLO -->
+        <div class="landing-card" onclick="window.location.href='medidor_solo.html'">
+            <span class="tag">ANÁLISE AGRONÔMICA</span>
+            <h2>Medidor de Solo</h2>
+            <p>Avalie pH, nível de infiltração de água e densidade para verificar a segurança de plantio na região.</p>
+            <span class="landing-cta">Acessar medidor de solo →</span>
+        </div>
+
+        <!-- OPÇÃO 2: MEDIDOR DE AR -->
+        <div class="landing-card" onclick="window.location.href='pagina_medidor.html'">
+            <span class="tag">ANÁLISE ATMOSFÉRICA</span>
+            <h2>Medidor de Ar</h2>
+            <p>Monitore temperatura, umidade relativa e partículas PM2.5 em suspensão no ambiente.</p>
+            <span class="landing-cta">Acessar medidor de ar →</span>
+        </div>
+
+        <!-- OPÇÃO 3: REPOSITÓRIO DE DADOS -->
+        <div class="landing-card destaque-dados" onclick="window.location.href='historico.html'">
+            <span class="tag">BANCO DE DADOS DO USUÁRIO</span>
+            <h2>Repositório de Dados</h2>
+            <p>Consulte, filtre e gerencie todas as medições de Ar e Solo vinculadas ao seu ID de usuário.</p>
+            <span class="landing-cta">Abrir repositório →</span>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    PULMÃO S.A © 2026 · TECNOLOGIA E CONSCIÊNCIA AMBIENTAL
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="projeto2.js"></script>
+<script>
+    const uid = localStorage.getItem("usuario_id");
+    const uemail = localStorage.getItem("usuario_logado");
+    if (uid && uemail) {
+        document.getElementById("boas vindas! ").textContent = `Sessão ativa: ${uemail} — Escolha o módulo abaixo.`;
+    }
+</script>
+
+</body>
+</html>
